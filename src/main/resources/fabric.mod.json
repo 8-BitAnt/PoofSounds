@@ -5,7 +5,8 @@
 	"name": "Poof Sounds",
 	"description": "Poof Sounds from MC:SM",
 	"authors": [
-		"cargocat"
+		"cargocat",
+		"8BitAnt (port)"
 	],
 	"contact": {
 		"homepage": "https://github.com/cargocats/PoofSounds/",
