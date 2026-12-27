@@ -1,7 +1,10 @@
 # gradle
 
 .gradle/
+.gradle-home/
 build/
+remappedSrc/
+remappedClientSrc/
 out/
 classes/
 

@@ -2,6 +2,8 @@
 
 Adds in poof sounds from Minecraft: Story Mode whenever a mob dies
 
+This is a port for Minecraft 26.2 of [Poof Sounds](https://github.com/cargocats/PoofSounds), originally made by cargocat.
+
 ## Changing sounds
 
 You can change the sounds of the mod by creating a resource pack, and overwriting the `sounds.json` and adding in your own poof sounds to `poofsound/sounds`.

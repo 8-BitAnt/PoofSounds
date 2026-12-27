@@ -3,40 +3,43 @@ package cargocat.poofsound;
 import cargocat.poofsound.config.PoofConfig;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.sound.PositionedSoundInstance;
-import net.minecraft.client.sound.SoundInstance;
-import net.minecraft.entity.Entity;
-import net.minecraft.sound.SoundCategory;
-import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
 
 public class PoofSoundClient implements ClientModInitializer {
-    public static MinecraftClient minecraftClient = MinecraftClient.getInstance();
+	// minecraftclient got renamed to minecraft, so i changed it here.
+	public static Minecraft minecraftClient = Minecraft.getInstance();
     @Override
     public void onInitializeClient() {
         PoofConfig.HANDLER.load();
         PoofConfig poofConfigInstance = PoofConfig.HANDLER.instance();
 
         ClientTickEvents.END_CLIENT_TICK.register((client) -> {
-            if (client.world == null || PoofSound.recentlyDiedEntities.isEmpty()) {
+			// the world is called level now, this took me a bit to find.
+			if (client.level == null || PoofSound.recentlyDiedEntities.isEmpty()) {
                 return;
             }
 
             PoofSound.recentlyDiedEntities.entrySet().removeIf(entry -> {
-                Entity entity = client.world.getEntityById(entry.getKey());
+                Entity entity = client.level.getEntity(entry.getKey());
 
                 if (entity != null) {
-                    entry.setValue(entity.getPos());
+                    entry.setValue(entity.position());
                     return false;
                 } else {
                     if (!poofConfigInstance.poofSoundsEnabled) {
                         return true;
                     }
-                    Vec3d entityPos = entry.getValue();
-                    client.getSoundManager().play(new PositionedSoundInstance(
+                    Vec3 entityPos = entry.getValue();
+					// these are the new sound classes i needed for 26.2.
+					client.getSoundManager().play(new SimpleSoundInstance(
                             PoofSound.POOF_SOUND_EVENT,
-                            SoundCategory.AMBIENT,
-                            poofConfigInstance.poofVolume / 100.0f,1.0f, SoundInstance.createRandom(),
+                            SoundSource.AMBIENT,
+                            poofConfigInstance.poofVolume / 100.0f, 1.0f, RandomSource.create(),
                             entityPos.x, entityPos.y, entityPos.z
                     ));
                     return true;
